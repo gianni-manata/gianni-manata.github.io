@@ -1,0 +1,339 @@
+/* ==========================================================
+   Portfolio de Gianni Manata - feuille de style unique
+   Organisation : 1. Polices  2. Couleurs  3. Bases  4. En-tête
+   5. Boutons  6. Sections de l'accueil  7. Pages projet
+   8. Pied de page  9. Écrans étroits
+   Toutes les tailles de texte sont en rem (1rem = 16px).
+   ========================================================== */
+
+/* ---------- 1. Police hébergée sur le site (aucun service tiers) ---------- */
+/* DM Sans : une police variable, un seul fichier pour toutes les graisses */
+@font-face { font-family: "DM Sans"; src: url("dm-sans-variable.woff") format("woff"); font-weight: 300 800; font-display: swap; }
+
+/* ---------- 2. Couleurs : thème clair par défaut, thème sombre automatique ---------- */
+/* Mise en page : fond blanc partout, bordures fines pour séparer, un accent bordeaux. */
+:root {
+  --fond: #FFFFFF;           /* fond de page */
+  --surface: #FFFFFF;        /* cartes : blanches aussi, séparées par une bordure */
+  --encre: #111418;          /* texte principal, presque noir */
+  --encre-douce: #5A616E;    /* texte secondaire (contraste 5,8:1) */
+  --trait: #E3E7EE;          /* bordures fines */
+  --laiton: #8A1C2B;         /* touche bordeaux : petits titres, barre du PEA, survols (contraste 9,2:1) */
+  --laiton-clair: #8A1C2B;   /* accent bordeaux : décor (numéros, contours) */
+  --nuit: #FFFFFF;           /* blocs mis en avant (projet phare, contact) */
+  --nuit-texte: #111418;
+  --nuit-doux: #5A616E;
+  --nuit-trait: #E3E7EE;
+  --police-titre: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --police-texte: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --largeur: 72rem;
+  --rayon: 1rem;
+}
+/* Site toujours en clair : fond blanc et bordeaux, quel que soit le réglage de l'appareil */
+:root { color-scheme: light; }
+
+/* ---------- 3. Bases ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { color: var(--laiton); }
+:focus-visible { outline: 3px solid var(--laiton-clair); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { margin: 0; }
+h1, h2 { font-family: var(--police-titre); font-weight: 600; line-height: 1.12; }
+h3 { font-size: 1.125rem; font-weight: 600; line-height: 1.35; }
+p { margin: 0; }
+
+/* Conteneur centré : la marge latérale reste d'au moins 1rem sur téléphone */
+.conteneur {
+  max-width: var(--largeur);
+  margin-inline: auto;
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+}
+.etiquette {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--laiton);
+}
+.texte-doux { color: var(--encre-douce); }
+.lien-evitement { position: absolute; left: -999rem; }
+.lien-evitement:focus { left: 1rem; top: 1rem; z-index: 50; background: var(--surface); padding: 0.75rem 1rem; }
+
+/* ---------- 4. En-tête collant ---------- */
+.entete {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--fond);
+  border-bottom: 1px solid var(--trait);
+}
+.entete .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.875rem; }
+.logo { font-family: var(--police-titre); font-weight: 600; font-size: 1.375rem; text-decoration: none; }
+.menu { display: flex; align-items: center; gap: 1.75rem; font-weight: 500; }
+.menu a { text-decoration: none; }
+.bouton-menu { display: none; }
+
+/* ---------- 5. Boutons ---------- */
+.boutons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: 0.75rem 1.4rem;
+  border-radius: 0.25rem; border: 1px solid var(--encre);
+  font: inherit; font-weight: 500; text-decoration: none; cursor: pointer;
+}
+.bouton-plein { background: var(--encre); color: var(--fond); }
+.bouton-plein:hover { background: var(--laiton); border-color: var(--laiton); color: var(--fond); }
+.bouton-contour { background: transparent; color: var(--encre); }
+.bouton-contour:hover { border-color: var(--laiton); }
+.sur-nuit .bouton-plein { background: var(--nuit-texte); color: var(--nuit); border-color: var(--nuit-texte); }
+.sur-nuit .bouton-contour { color: var(--nuit-texte); border-color: var(--nuit-texte); }
+.sur-nuit .bouton:hover { background: var(--laiton-clair); border-color: var(--laiton-clair); color: var(--nuit); }
+
+/* ---------- 6. Accueil ---------- */
+.section { padding-block: 5.5rem; }
+.bande { background: var(--surface); border-block: 1px solid var(--trait); }
+.titre-section { font-size: clamp(2rem, 4vw, 2.75rem); }
+.intro-section { display: grid; gap: 0.75rem; margin-bottom: 2.5rem; max-width: 52rem; }
+
+/* Premier écran : nom, positionnement, photo */
+.hero .conteneur { display: flex; flex-wrap: wrap; align-items: center; gap: 3.5rem; padding-block: 5rem 4.5rem; }
+.hero-texte { flex: 999 1 32rem; min-width: 0; display: grid; gap: 1.5rem; }
+.hero h1 { font-size: clamp(3rem, 7vw, 4.75rem); line-height: 1.02; }
+.accroche { font-size: 1.375rem; line-height: 1.5; max-width: 38rem; }
+/* Encadré « Je recherche » : l'objectif visible dès le premier écran */
+.recherche { display: grid; gap: 0.3rem; max-width: 38rem; padding: 1.1rem 1.4rem; background: var(--surface); border: 1px solid var(--trait); border-radius: 0.25rem; }
+.recherche-poste { font-family: var(--police-titre); font-size: 1.375rem; font-weight: 600; line-height: 1.3; }
+.portrait { flex: 1 1 16rem; display: flex; justify-content: center; }
+.portrait-cadre { width: min(21rem, 100%); aspect-ratio: 1; border-radius: 50%; padding: 0.6rem; border: 1px solid var(--laiton-clair); }
+.portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+/* Trois atouts */
+.atouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2.5rem; }
+.atout { display: grid; gap: 0.5rem; align-content: start; }
+
+/* Projets */
+.projet-phare {
+  display: flex; flex-wrap: wrap; overflow: hidden;
+  background: var(--nuit); color: var(--nuit-texte); border-radius: var(--rayon);
+}
+.projet-phare-texte { flex: 1 1 24rem; min-width: 0; padding: 3rem; display: grid; gap: 1.25rem; align-content: center; }
+.projet-phare .etiquette { color: var(--laiton-clair); }
+.projet-phare h3 { font-family: var(--police-titre); font-size: 2.25rem; line-height: 1.15; }
+.projet-phare p { color: var(--nuit-doux); }
+.projet-phare-image { flex: 1 1 24rem; min-width: 0; max-height: 30rem; overflow: hidden; }
+.projet-phare-image img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.chiffres { display: flex; flex-wrap: wrap; gap: 2rem; }
+.chiffre strong { display: block; font-family: var(--police-titre); font-size: 2rem; font-weight: 600; line-height: 1.1; color: var(--nuit-texte); }
+.chiffre span { font-size: 0.875rem; color: var(--nuit-doux); }
+
+.grille-projets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.carte {
+  display: flex; flex-direction: column;
+  background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); overflow: hidden;
+}
+.carte-visuel { height: 12.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; text-align: center; padding: 1rem; }
+.carte-visuel img { width: 100%; height: 100%; object-fit: cover; }
+.carte-visuel.nuit { background: var(--nuit); color: var(--nuit-texte); }
+.carte-visuel.nuit .grand { font-family: var(--police-titre); font-size: 1.625rem; }
+.carte-visuel.nuit .petit { color: var(--laiton-clair); font-size: 0.875rem; }
+.carte-visuel.clair { background: var(--fond); border-bottom: 1px solid var(--trait); }
+.criteres { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; font-size: 0.875rem; font-weight: 500; }
+.criteres span { border: 1px solid var(--encre); border-radius: 0.25rem; padding: 0.3rem 0.75rem; }
+.carte-texte { padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; flex-grow: 1; }
+.carte-texte p.texte-doux { flex-grow: 1; }
+.carte-texte a { font-weight: 500; }
+.carte-texte .bouton { align-self: flex-start; }
+
+/* À propos */
+.apropos { display: flex; flex-wrap: wrap; gap: 4rem; }
+.apropos-texte { flex: 999 1 30rem; min-width: 0; display: grid; gap: 1.25rem; font-size: 1.125rem; align-content: start; }
+.apropos-qualites { flex: 1 1 18rem; display: grid; gap: 1rem; align-content: start; }
+.qualite { border: 1px solid var(--trait); border-radius: var(--rayon); padding: 1.25rem 1.5rem; }
+.qualite p:first-child { font-weight: 600; }
+.citation { margin: 0.5rem 0 0; padding: 1.5rem 1.75rem; background: var(--fond); border-radius: var(--rayon); }
+.citation p { font-family: var(--police-titre); font-size: 1.25rem; line-height: 1.5; }
+.citation footer { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--encre-douce); }
+
+/* Parcours et CV */
+.parcours { display: flex; flex-wrap: wrap; gap: 4rem; }
+.parcours-listes { flex: 999 1 34rem; min-width: 0; display: grid; gap: 2.5rem; }
+.ligne-temps { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+.ligne-temps li { display: flex; gap: 1.5rem; padding-block: 0.9rem; border-top: 1px solid var(--trait); }
+.ligne-temps li:last-child { border-bottom: 1px solid var(--trait); }
+.ligne-temps .date { flex: 0 0 8.5rem; color: var(--encre-douce); font-variant-numeric: tabular-nums; }
+.carte-cv { flex: 1 1 18rem; align-self: flex-start; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 2rem; display: grid; gap: 1.25rem; }
+.carte-cv h3 { font-family: var(--police-titre); font-size: 1.625rem; }
+.carte-cv dl { margin: 0; display: grid; gap: 0.75rem; border-top: 1px solid var(--trait); padding-top: 1.25rem; }
+.carte-cv dt { font-weight: 600; }
+.carte-cv dd { margin: 0; color: var(--encre-douce); }
+
+/* Contact */
+.contact { background: var(--nuit); color: var(--nuit-texte); }
+.contact .conteneur { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2.5rem; padding-block: 5.5rem; }
+.contact-texte { flex: 999 1 28rem; min-width: 0; display: grid; gap: 1rem; }
+.contact-texte p { color: var(--nuit-doux); font-size: 1.125rem; }
+.adresse-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.adresse-mail code { font-family: var(--police-texte); font-size: 1.125rem; color: var(--nuit-texte); word-break: break-all; }
+.copier { background: none; border: 1px solid var(--nuit-trait); color: var(--nuit-texte); border-radius: 0.25rem; padding: 0.4rem 0.8rem; font: inherit; font-size: 0.875rem; cursor: pointer; min-height: 2.75rem; }
+.copier:hover { border-color: var(--laiton-clair); }
+
+/* ---------- 7. Pages projet ---------- */
+.fil-ariane { font-size: 0.9375rem; color: var(--nuit-doux); }
+.fil-ariane a { color: var(--nuit-texte); }
+.entete-projet { background: var(--nuit); color: var(--nuit-texte); }
+.entete-projet .conteneur { display: grid; gap: 1.5rem; padding-block: 3.5rem 5rem; }
+.entete-projet .etiquette { color: var(--laiton-clair); }
+.entete-projet h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+.entete-projet .chapeau { font-size: 1.25rem; color: var(--nuit-doux); }
+.fiche { margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.5rem; border-top: 1px solid var(--nuit-trait); padding-top: 1.5rem; }
+.fiche dt { font-size: 0.875rem; color: var(--nuit-doux); }
+.fiche dd { margin: 0.25rem 0 0; }
+.visuel-principal { margin-top: -2.5rem; }
+.visuel-principal img { width: 100%; max-height: 34rem; object-fit: cover; object-position: top; border-radius: var(--rayon); border: 1px solid var(--trait); background: var(--surface); }
+
+.chiffres-cles { padding-top: 4rem; }
+.tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1.25rem; margin-top: 1.25rem; }
+.tuile { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 1.5rem; }
+.tuile strong { display: block; font-family: var(--police-titre); font-size: 2.5rem; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.tuile span { color: var(--encre-douce); font-size: 0.9375rem; }
+
+/* Les quatre temps du récit : numéro et titre à gauche, texte à droite */
+.temps { padding-top: 5.5rem; }
+.temps .conteneur { display: flex; flex-wrap: wrap; gap: 3rem; }
+.temps-titre { flex: 1 1 15rem; }
+.temps-numero { font-family: var(--police-titre); font-size: 4rem; font-weight: 600; line-height: 1; color: var(--laiton-clair); }
+.temps-titre h2 { font-size: 2.25rem; margin-top: 0.5rem; }
+.temps-texte { flex: 999 1 34rem; min-width: 0; display: grid; gap: 1.1rem; font-size: 1.125rem; align-content: start; }
+.temps-texte ul { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.5rem; }
+.encadre { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 1.1rem 1.4rem; }
+.illustrations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.5rem; margin-top: 2.5rem; width: 100%; }
+figure { margin: 0; display: grid; gap: 0.75rem; align-content: start; }
+figure img { border-radius: var(--rayon); border: 1px solid var(--trait); background: var(--surface); }
+figcaption { font-size: 0.9375rem; color: var(--encre-douce); }
+
+.tableau-conteneur { overflow-x: auto; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.8rem 1.25rem; border-bottom: 1px solid var(--trait); }
+thead th { font-size: 0.875rem; font-weight: 500; color: var(--encre-douce); }
+tbody th { font-weight: 400; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+td.fort { font-weight: 600; }
+
+.retenir { margin-top: 5.5rem; }
+.retenir-bloc { background: var(--nuit); color: var(--nuit-texte); border-radius: var(--rayon); padding: 3.5rem; display: flex; flex-wrap: wrap; gap: 3rem; }
+.retenir-bloc > div { flex: 1 1 18rem; display: grid; gap: 1rem; align-content: start; }
+.retenir-bloc h2 { font-size: 2.25rem; }
+.retenir-bloc p { color: var(--nuit-doux); }
+.retenir-bloc ul { flex: 999 1 28rem; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.retenir-bloc li { border-top: 1px solid var(--nuit-trait); padding-top: 1rem; }
+.retenir-bloc li span { color: var(--nuit-doux); }
+
+.navigation-projets { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 4.5rem 5.5rem; font-weight: 500; }
+
+/* Pages de texte (mentions légales, confidentialité) */
+.page-texte { padding-block: 4rem 5.5rem; }
+.page-texte .conteneur { max-width: 48rem; display: grid; gap: 1.25rem; }
+.page-texte h1 { font-size: clamp(2.25rem, 5vw, 3rem); margin-bottom: 1rem; }
+.page-texte h2 { font-size: 1.5rem; margin-top: 1.5rem; }
+
+/* ---------- 8. Pied de page ---------- */
+.pied { background: var(--nuit); color: var(--nuit-doux); font-size: 0.9375rem; border-top: 1px solid var(--nuit-trait); }
+.pied .conteneur { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; padding-block: 1.75rem; }
+.pied nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.pied a { color: var(--nuit-texte); }
+
+/* ---------- 9. Écrans étroits (téléphone) ---------- */
+@media (max-width: 52rem) {
+  .bouton-menu {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 3rem; height: 3rem; background: var(--surface); color: var(--encre);
+    border: 1px solid var(--trait); border-radius: 0.25rem; cursor: pointer;
+  }
+  .menu {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    background: var(--fond); border-bottom: 1px solid var(--trait);
+    padding: 0.5rem max(1.25rem, env(safe-area-inset-right, 0px)) 1.25rem max(1.25rem, env(safe-area-inset-left, 0px));
+  }
+  .menu.ouvert { display: flex; }
+  .menu a { padding-block: 0.85rem; border-bottom: 1px solid var(--trait); }
+  .menu a.bouton { margin-top: 1rem; border-bottom: 1px solid var(--encre); }
+  .section { padding-block: 3.5rem; }
+  .hero .conteneur { padding-block: 1.75rem 3rem; gap: 1.25rem; flex-direction: column-reverse; align-items: flex-start; }
+  .hero-texte { gap: 1rem; }
+  .portrait { flex: 0 0 auto; justify-content: flex-start; }
+  .portrait-cadre { width: 6.5rem; padding: 0.3rem; }
+  .accroche { font-size: 1.125rem; }
+  .recherche-poste { font-size: 1.2rem; }
+  .boutons .bouton { flex: 1 1 100%; }
+  .projet-phare-texte { padding: 1.75rem; }
+  .projet-phare h3 { font-size: 1.75rem; }
+  .ligne-temps li { flex-direction: column; gap: 0.1rem; }
+  .ligne-temps .date { flex-basis: auto; font-size: 0.9375rem; }
+  .temps { padding-top: 3.5rem; }
+  .temps .conteneur { gap: 1rem; }
+  .temps-numero { font-size: 2.75rem; }
+  .temps-titre h2 { font-size: 1.75rem; }
+  .retenir-bloc { padding: 2rem 1.5rem; }
+  .retenir-bloc h2 { font-size: 1.75rem; }
+  .visuel-principal { margin-top: -1.5rem; }
+  .visuel-principal img { max-height: 18rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- 10. Répartition du PEA (barre à l'échelle des pourcentages) ---------- */
+:root { --part-3: #D5D9E0; }
+.repartition-carte { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--rayon); padding: 2rem; display: grid; gap: 1.25rem; }
+.repartition { display: flex; gap: 0.25rem; height: 3.5rem; border-radius: 0.25rem; overflow: hidden; }
+.part { display: flex; align-items: center; justify-content: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.part-1 { background: var(--encre); color: var(--fond); }
+.part-2 { background: var(--laiton); color: var(--fond); }
+.part-3 { background: var(--part-3); color: #111418; }
+.legende { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.legende li { display: block; }
+.pastille { display: inline-block; width: 0.85rem; height: 0.85rem; border-radius: 2px; margin-right: 0.6rem; vertical-align: -0.05rem; }
+.carte-visuel .repartition { width: 100%; max-width: 18rem; height: 2.5rem; font-size: 0.875rem; }
+
+/* ---------- 11. Finitions modernes ---------- */
+/* Titres : même police, plus grasse et resserrée */
+h1, h2 { font-weight: 650; letter-spacing: -0.02em; line-height: 1.08; }
+h3 { letter-spacing: -0.01em; }
+.hero h1 { font-weight: 700; letter-spacing: -0.025em; }
+.temps-numero, .tuile strong, .chiffre strong { font-weight: 650; letter-spacing: -0.03em; }
+.etiquette { letter-spacing: 0.06em; }
+/* Boutons en forme de pilule */
+.bouton { border-radius: 999px; padding-inline: 1.5rem; }
+.copier { border-radius: 999px; }
+/* Cartes : bordure fine, sans ombre */
+.projet-phare, .retenir-bloc { border: 1px solid var(--trait); }
+.carte-visuel.clair { background: var(--surface); }
+.bande { border-block: 1px solid var(--trait); background: var(--fond); }
+.entete { background: color-mix(in srgb, var(--fond) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.entete-projet { border-bottom: 1px solid var(--trait); }
+.recherche { background: var(--fond); border: 1px solid var(--trait); border-radius: var(--rayon); }
+.recherche-poste { color: var(--encre); }
+.portrait-cadre { border-color: var(--trait); }
+.citation { background: var(--fond); border: 1px solid var(--trait); }
+.contact { border-top: 1px solid var(--trait); }
+.pied { border-top: 1px solid var(--trait); }
+@media (max-width: 52rem) { .menu { background: var(--fond); } }
+
+/* Noir pour les boutons, touche bordeaux au survol et sur les petits détails */
+.bouton-plein, .sur-nuit .bouton-plein { background: var(--encre); border-color: var(--encre); color: var(--fond); }
+.bouton-plein:hover, .sur-nuit .bouton-plein:hover { background: var(--laiton); border-color: var(--laiton); color: var(--fond); }
+.bouton-contour:hover, .sur-nuit .bouton-contour:hover { background: transparent; border-color: var(--laiton); color: var(--laiton); }
+a:hover { color: var(--laiton); }

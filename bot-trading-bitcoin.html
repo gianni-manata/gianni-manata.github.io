@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bot de trading Bitcoin en Python · Gianni Manata</title>
+<meta name="description" content="Comment j'ai testé 46 stratégies sur 9 ans de données avant de construire un bot d'investissement Bitcoin en Python avec l'IA.">
+<!-- SEO -->
+<link rel="canonical" href="https://gianni-manata.github.io/bot-trading-bitcoin.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Gianni Manata">
+<meta property="og:title" content="Bot de trading Bitcoin en Python · Gianni Manata">
+<meta property="og:description" content="Comment j'ai testé 46 stratégies sur 9 ans de données avant de construire un bot d'investissement Bitcoin en Python avec l'IA.">
+<meta property="og:url" content="https://gianni-manata.github.io/bot-trading-bitcoin.html">
+<meta property="og:image" content="https://gianni-manata.github.io/gianni-manata-partage.jpg">
+<meta property="og:image:alt" content="Gianni Manata, recherche un stage en gestion de patrimoine ou en conseil bancaire">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
+<!-- /SEO -->
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="conteneur">
+    <a class="logo" href="index.html">Gianni Manata</a>
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+    </button>
+    <nav class="menu" id="menu" aria-label="Navigation principale">
+      <a href="index.html#projets">Projets</a>
+      <a href="index.html#a-propos">À propos</a>
+      <a href="index.html#parcours">Parcours</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="bouton bouton-plein" href="gianni-manata-cv.pdf" target="_blank" rel="noopener">Télécharger mon CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu">
+<article>
+  <header class="entete-projet">
+    <div class="conteneur">
+      <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="index.html#projets">Projets</a> / Bot de trading Bitcoin</nav>
+      <p class="etiquette">Projet personnel · 2026 · en test en argent fictif</p>
+      <h1>Bot de trading Bitcoin : tester 46 stratégies avant d'en garder une</h1>
+      <p class="chapeau">Un bot d'investissement automatisé en Python, construit avec l'IA, qui suit le Bitcoin jour et nuit et m'envoie ses décisions sur Telegram.</p>
+      <dl class="fiche">
+        <div><dt>Mon rôle</dt><dd>Conception, prompts, tests, bot Telegram</dd></div>
+        <div><dt>Outils</dt><dd>Python, pandas, SQLite, Streamlit</dd></div>
+        <div><dt>Assistant IA</dt><dd>Claude Code dans VS Code</dd></div>
+        <div><dt>Données</dt><dd>4,8 millions de minutes de cours</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="conteneur visuel-principal">
+    <img src="bot-trading-tableau-de-bord.jpg" alt="Tableau de bord du bot : capital simulé, cours du Bitcoin avec sa moyenne sur 100 jours, achats et ventes, liste des trades" width="1400" height="1750">
+  </div>
+
+  <section class="chiffres-cles" aria-labelledby="titre-chiffres">
+    <div class="conteneur">
+      <h2 id="titre-chiffres" class="etiquette" style="font-family: var(--police-texte)">En chiffres · simulation sur 2018-2026</h2>
+      <div class="tuiles">
+        <p class="tuile"><strong>46</strong><span>stratégies testées sur l'or, le S&amp;P 500 et le Bitcoin</span></p>
+        <p class="tuile"><strong>2</strong><span>validées sur une période jamais vue</span></p>
+        <p class="tuile"><strong>−22 %</strong><span>simulé pendant le krach de 2022, contre −64 % pour le Bitcoin</span></p>
+        <p class="tuile"><strong>56</strong><span>trades identiques entre le test et le bot, au jour près</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="temps" aria-labelledby="titre-contexte">
+    <div class="conteneur">
+      <div class="temps-titre"><p class="temps-numero" aria-hidden="true">01</p><h2 id="titre-contexte">Le contexte</h2></div>
+      <div class="temps-texte">
+        <p>Je voulais au départ un bot de « scalping » : des dizaines de petits trades par jour sur l'or. Sur les réseaux sociaux, ces stratégies sont présentées comme rentables.</p>
+        <p>Plutôt que de le croire, j'ai décidé de <strong>prouver qu'une stratégie gagne avant d'écrire le bot</strong>, comme on vérifie un placement avant de le proposer à un client.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="temps" aria-labelledby="titre-mission">
+    <div class="conteneur">
+      <div class="temps-titre"><p class="temps-numero" aria-hidden="true">02</p><h2 id="titre-mission">Ma mission</h2></div>
+      <div class="temps-texte">
+        <p>Projet mené seul, avec Claude Code comme assistant de programmation. L'IA écrit le code ; moi, je décide, je teste et je vérifie.</p>
+        <ul>
+          <li>Me former aux bases du trading et de la gestion du risque</li>
+          <li>Rédiger les consignes (prompts) qui guident l'IA, étape par étape</li>
+          <li>Collecter 9 ans de cours du Bitcoin et 3 ans d'or et de S&amp;P 500, minute par minute</li>
+          <li>Faire construire un moteur de test qui rejoue le passé avec les frais réels</li>
+          <li>Créer le bot Telegram qui m'informe en temps réel</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="temps" aria-labelledby="titre-choix">
+    <div class="conteneur">
+      <div class="temps-titre"><p class="temps-numero" aria-hidden="true">03</p><h2 id="titre-choix">Mes choix</h2></div>
+      <div class="temps-texte">
+        <div><h3>Une méthode contre le hasard</h3><p>Critères de réussite fixés avant de voir les résultats, réglages choisis sur 2018-2023 puis vérifiés sur 2024-2026, une période jamais vue.</p></div>
+        <div><h3>Le risque avant le rendement</h3><p>35 % du capital investi au maximum, arrêt automatique à −20 %, et l'argent réel verrouillé par défaut.</p></div>
+        <div><h3>Abandonner ma première idée</h3><p>Le scalping perdait sur les trois marchés, à cause des frais. J'ai retenu une règle simple : investir quand le Bitcoin est au-dessus de sa moyenne des 100 derniers jours.</p></div>
+      </div>
+      <figure class="illustrations" style="display: grid">
+        <img loading="lazy" decoding="async" src="bot-trading-architecture.jpg" alt="Architecture du bot : données Binance, Kraken et indicateurs de marché, un moteur avec stratégie et gestion du risque, des sorties vers Telegram et un tableau de bord" width="1400" height="648">
+        <figcaption>L'architecture du bot : trois sources de données, un moteur, deux sorties et trois modes (papier, simulation, réel).</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="temps" aria-labelledby="titre-resultats">
+    <div class="conteneur">
+      <div class="temps-titre"><p class="temps-numero" aria-hidden="true">04</p><h2 id="titre-resultats">Les résultats en simulation</h2></div>
+      <div class="temps-texte">
+        <p class="encadre">Ces chiffres viennent d'un <strong>backtest</strong> : une simulation qui rejoue l'historique du Bitcoin. Le bot n'a pas encore tourné avec de l'argent réel. Il est en test en argent fictif depuis septembre 2026, et c'est voulu : je ne risque pas d'argent sur une stratégie que je n'ai pas prouvée.</p>
+        <p>En simulation, face à la stratégie « acheter et garder », la stratégie retenue obtient un rendement comparable avec <strong>moitié moins de chute</strong> sur la période d'étude.</p>
+        <div class="tableau-conteneur">
+          <table>
+            <caption class="lien-evitement">Stratégie du bot comparée à « acheter et garder », en simulation</caption>
+            <thead><tr><th scope="col">Indicateur</th><th scope="col">Bot</th><th scope="col">Acheter et garder</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Rendement annuel, 2018-2023</th><td class="fort">+50 %</td><td>+27 %</td></tr>
+              <tr><th scope="row">Pire chute, 2018-2023</th><td class="fort">−39 %</td><td>−77 %</td></tr>
+              <tr><th scope="row">Rendement annuel, 2024-2026</th><td class="fort">+25 %</td><td>+30 %</td></tr>
+              <tr><th scope="row">Pire chute, 2024-2026</th><td class="fort">−38 %</td><td>−53 %</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="texte-doux" style="font-size: 0.9375rem">Frais de 0,25 % par ordre inclus. Résultats passés, qui ne préjugent pas des résultats futurs.</p>
+      </div>
+      <div class="illustrations">
+        <figure>
+          <img loading="lazy" decoding="async" src="bot-trading-simulation-2018-2026.jpg" alt="Graphique : 400 euros placés en 2018 selon cinq stratégies, comparés à acheter et garder" width="1400" height="646">
+          <figcaption>400 € placés en mars 2018, en simulation : les cinq stratégies testées face à « acheter et garder ».</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" decoding="async" src="bot-trading-46-strategies-testees.jpg" alt="Tableau bilan : 46 stratégies testées par marché et par style, 2 validées" width="1400" height="671">
+          <figcaption>Le bilan : toutes les stratégies qui tradent souvent perdent à cause des frais.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="retenir" aria-labelledby="titre-retenir">
+    <div class="conteneur">
+      <div class="retenir-bloc">
+        <div>
+          <h2 id="titre-retenir">Ce que j'en retiens pour la gestion de patrimoine</h2>
+          <p>Ce projet m'a appris à raisonner comme un conseiller : un rendement ne vaut rien sans le risque qui l'accompagne.</p>
+        </div>
+        <ul>
+          <li><strong>Tester avant de croire.</strong> <span>Mon idée de départ était la pire des 46.</span></li>
+          <li><strong>Les frais sont l'ennemi.</strong> <span>En un mois de test en argent fictif, le marché a donné −8 € au scalping et les frais en ont pris 193.</span></li>
+          <li><strong>Se méfier d'un bon résultat récent.</strong> <span>Une stratégie gagnante sur un an seulement a été rejetée.</span></li>
+          <li><strong>Piloter l'IA, pas la subir.</strong> <span>Chaque résultat a été vérifié, trade par trade.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <nav class="conteneur navigation-projets" aria-label="Autres projets">
+    <a href="index.html#projets">Retour à tous les projets</a>
+    <a href="gestion-pea.html">Projet suivant : gestion de mon PEA</a>
+  </nav>
+</article>
+</main>
+
+<footer class="pied">
+  <div class="conteneur">
+    <p>© 2026 Gianni Manata · Site codé en HTML et CSS avec l'aide de l'IA (Claude)</p>
+    <nav aria-label="Informations légales">
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="politique-de-confidentialite.html">Politique de confidentialité</a>
+    </nav>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
